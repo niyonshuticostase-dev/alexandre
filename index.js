@@ -17,20 +17,15 @@ db.connect((err)=>{
 });
 //creat insert
 app.post('/stdents',(req,res)=>{
+    const{name,email,trade}=req.body;
 
-    const sql='INSERT INTO students (name, email, trade) VALUES(?, ?, ?)'
-    const values=[
-        req.body.name,
-        req.body.hospital,
-        req.body.specialization
-    ];
-    db.query(sql,values,(err,result)=>{
-        if(err){
-            throw err;
-        }
-        res.send('doctor saved successful');
-    })
-})
+    const sql='INSERT INTO students (name, email, trade) VALUES(?, ?, ?)';
+   
+    db.query(sql,name,email,trade),(err, result)=>{
+        if(err)
+
+        })
+
 
 app.listen(port,()=>{
     console.log(`Server  running on http:/localhost:${port}`)
